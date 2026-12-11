@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Glassmorphism Card Style */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        /* Page Transitions */
+        .page {
+            display: none;
+            animation: fadeIn 0.8s ease-in-out forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #ff9a9e;
+        }
+
+        h2 {
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-weight: 300;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        /* Form Inputs */
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 20px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-family: inherit;
+            outline: none;
+        }
+
+        input::placeholder {
+            color: #ddd;
+        }
+
+        /* Date picker icon color fix */
+        ::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+        }
+
+        /* Buttons */
+        button {
+            background: linear-gradient(to right, #ff9a9e, #fecfef);
+            color: #333;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 154, 158, 0.4);
+        }
+
+        /* Favorites Grid */
+        .favorites-grid {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .fav-item {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            padding: 15px;
+            width: 30%;
+            min-width: 120px;
+        }
+
+        .fav-item img {
+            width: 100%;
+            border-radius: 10px;
+            height: 100px;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        /* Final Photo */
+        .final-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #ff9a9e;
+            margin: 0 auto 20px;
+            display: block;
+        }
+
+        #error-msg {
+            color: #ff6b6b;
+            font-size: 0.9rem;
+            margin-top: -10px;
+            margin-bottom: 15px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PAGE 1: LOGIN -->
+    <div id="page1" class="glass-card page active">
+        <h1>Welcome!</h1>
+        <p>Enter your details to unlock your birthday surprise.</p>
+        <input type="text" id="friendName" placeholder="Enter your name" required>
+        <input type="date" id="friendDob" required>
+        <p id="error-msg">Incorrect Date of Birth! Try again.</p>
+        <button onclick="checkLogin()">Unlock</button>
+    </div>
+
+    <!-- PAGE 2: QUOTES -->
+    <div id="page2" class="glass-card page">
+        <h1>To My Best Friend</h1>
+        <p>"A best friend is someone who understands your past, believes in your future, and accepts you just the way
+            you are today."</p>
+        <p>"Friendship isn't about who you've known the longest. It's about who walked into your life, said 'I'm here
+            for you', and proved it."</p>
+        <button onclick="nextPage('page3')">Next</button>
+    </div>
+
+    <!-- PAGE 3: FAVORITES -->
+    <div id="page3" class="glass-card page">
+        <h2>Things I Know About You</h2>
+        <div class="favorites-grid">
+            <div class="fav-item">
+                <!-- Placeholder Panda Image -->
+                <img src="https://images.unsplash.com/photo-1564349683136-5c565f1e1b10?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                    alt="Panda">
+                <p>Animal:<br><b>Panda</b></p>
+            </div>
+            <div class="fav-item">
+                <!-- Black Color Representation -->
+                <img src="https://images.unsplash.com/photo-1505909182942-e2f09aee3e89?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                    alt="Black">
+                <p>Color:<br><b>Black</b></p>
+            </div>
+            <div class="fav-item">
+                <!-- Tangled Representation -->
+                <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                    alt="Lanterns like Tangled">
+                <p>Movie:<br><b>Tangled</b></p>
+            </div>
+        </div>
+        <button onclick="nextPage('page4')">Next</button>
+    </div>
+
+    <!-- PAGE 4: FINAL PAGE -->
+    <div id="page4" class="glass-card page">
+        <h1>Happy Birthday!</h1>
+        <!-- REPLACE THE SRC LINK BELOW WITH YOUR OWN PHOTO URL -->
+        <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            alt="Us" class="final-photo">
+        <p>"Here's to another year of laughing until it hurts, dealing with stupid people, and keeping each other
+            moderately sane. Have the best birthday ever!"</p>
+    </div>
+
+    <script>
+        // Set the required DOB (Format: YYYY-MM-DD for HTML date inputs)
+        const CORRECT_DOB = "2007-05-12";
+
+        function checkLogin() {
+            const name = document.getElementById('friendName').value;
+            const dob = document.getElementById('friendDob').value;
+            const errorMsg = document.getElementById('error-msg');
+
+            if (name.trim() === "") {
+                errorMsg.innerText = "Please enter your name!";
+                errorMsg.style.display = "block";
+                return;
+            }
+
+            if (dob === CORRECT_DOB) {
+                errorMsg.style.display = "none";
+                nextPage('page2');
+            } else {
+                errorMsg.innerText = "Incorrect Date of Birth! Try again.";
+                errorMsg.style.display = "block";
+            }
+        }
+
+        function nextPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // Show the target page
+            document.getElementById(pageId).classList.add('active');
+        }
+    </script>
+</body>
+
+</html>
